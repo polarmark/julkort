@@ -118,13 +118,9 @@ SC[6] = async () => {
   const step = async (ring, f) => { const p = await tap([0, 0, W, H], { any: 1, ring, delay: .9 }); if (inR(p, lunaBox(l), 0)) l.onTap(l); const w = tapped(p); if (w) toast(w).catch(() => {}); await f(); };
   await step([796, 385], async () => { lit = false; Snd.play('puff'); await wait(.5); cheers(1); Snd.bed('room', .35); });
   let el; await step([955, 560], async () => { el = enter('elin', 1070, { body: 'elinYellow', head: 'elin', arm: 'elinYellow' }); await wait(1.1); cheers(.8); });
-  await step([1120, 560], async () => { Snd.play('pop'); toast(el); enter('felix', 1225); Snd.bed('room', .5); tween(ST, { drunk: .12 }, 2); await wait(.6); });
-  await step([1290, 560], async () => { enter('g2', 1370); await wait(.2); enter('g4', 1505); Snd.play('laugh'); tween(ST, { drunk: .25 }, 2); await wait(.6); });
-  await step([1120, 560], async () => { Snd.play('pop'); toast(el); const a = guest('g1', -120), b = guest('g3', -260); walk(a, 400, 620); walk(b, 250, 620); Snd.bed('room', .7); tween(ST, { drunk: .4 }, 2); await wait(.6); });
-  await step([955, 560], async () => { m.head = 'markShades'; hop(m, 20); cheers(1); Snd.play('laugh'); tween(ST, { drunk: .6 }, 2); await wait(.5); });
-  await step([955, 560], async () => { m.boa = 1; hop(m, 26); Snd.play('laugh'); Snd.bed('room', .95); tween(ST, { drunk: .8 }, 2); await wait(.8); el.head = 'elinBrow'; tween(el, { headRot: -.1 }, .4); await wait(.9); });
-  await step([1120, 560], async () => { Snd.play('pop'); el.head = 'elin'; el.headRot = 0; toast(el); walk(guest('g5', -120), 110, 620); ST.ac.forEach(a => a.kind === 'person' && wait(rnd(0, .5)).then(() => hop(a, 22)).catch(() => {})); cheers(1); tween(ST, { drunk: 1.05 }, 2); await wait(.6); });
-  await step([955, 560], async () => { cheers(1); Snd.play('laugh'); tween(ST, { drunk: 1.5 }, 3); });
+  await step([1120, 560], async () => { Snd.play('pop'); toast(el); enter('felix', 1225); Snd.bed('room', .5); tween(ST, { drunk: .3 }, 2); await wait(.6); });
+  await step([955, 560], async () => { m.head = 'markShades'; hop(m, 20); cheers(1); Snd.play('laugh'); tween(ST, { drunk: .8 }, 2.5); await wait(.9); m.boa = 1; hop(m, 26); Snd.play('laugh'); Snd.bed('room', .7); await wait(.8); el.head = 'elinBrow'; tween(el, { headRot: -.1 }, .4); await wait(.9); });
+  await step([955, 560], async () => { Snd.play('pop'); el.head = 'elin'; el.headRot = 0; ST.ac.forEach(a => a.kind === 'person' && wait(rnd(0, .5)).then(() => hop(a, 22)).catch(() => {})); cheers(1); Snd.play('laugh'); tween(ST, { drunk: 1.5 }, 2.5); await wait(1); });
   await tween(ST, { lids: .62 }, 1.1); await tween(ST, { lids: .3 }, .5); Snd.bed('room', .25, 2); await tween(ST, { lids: .8 }, 1); await tween(ST, { lids: .62 }, .3); Snd.only({}, 1.5); await tween(ST, { lids: 1.15 }, .9); ST.dark = 1; await wait(.9);
 };
 /* 7: the next day */
@@ -160,12 +156,8 @@ function pint(c, x, y, g) {
 const NIGHTS = [
   { e: [650, 0], k: 950, l: 600, p: [['mark', 900], ['olga', 1130]] },
   { e: [470, 1], k: 800, l: 300, p: [['mark', 860], ['olga', 1060], ['frida', 1330]] },
-  { e: [930, 0], k: 660, l: 880, p: [['mark', 640], ['linus', 1120], ['olga', 400], ['frida', 1370]] },
-  { e: [720, 1], k: 960, l: 560, p: [['mark', 1010], ['elin', 1160], ['linus', 360], ['olga', 1330], ['frida', 1480], ['g2', 190]] },
-  { e: [650, 0], k: 900, l: 640, p: [['mark', 860], ['elin', 1000], ['olga', 460], ['linus', 1160], ['frida', 1440], ['g4', 310], ['g5', 150], ['felix', 1300]] },
-  { e: [1060, 1], k: 760, l: 900, p: [['mark', 700], ['elin', 560], ['linus', 1230], ['olga', 400], ['frida', 1500], ['g1', 250], ['g6', 1370], ['g3', 110]], b: ['g2', 'g4', 'g5'] },
-  { e: [600, 1], k: 900, l: 760, p: [['mark', 960], ['elin', 1090], ['olga', 1230], ['frida', 1500], ['linus', 440], ['felix', 1370], ['g6', 290], ['g1', 130]], b: ['g2', 'g3', 'g4', 'g5', 'g2'] },
-  { e: [840, 1], k: 700, l: 1000, p: [['mark', 660], ['elin', 520], ['olga', 1180], ['frida', 1500], ['linus', 1320], ['felix', 380], ['g3', 240], ['g5', 100]], b: ['g1', 'g4', 'g6', 'g2', 'g5', 'g1'] }];
+  { e: [930, 0], k: 660, l: 880, p: [['mark', 640], ['elin', 490], ['linus', 1120], ['frida', 1370]] },
+  { e: [840, 1], k: 700, l: 1000, p: [['mark', 660], ['elin', 520], ['olga', 1180], ['linus', 1330], ['frida', 1490], ['felix', 370]] }];
 const LOOK = { mark: { body: 'markWhite', head: 'markSmile', arm: 'markWhite' }, elin: { body: 'elinBlue', head: 'elin', arm: 'elinBlue' }, frida: { arm: 'chin' } };
 function night(n) {
   const N = NIGHTS[n]; ST.ac = []; let e;
@@ -179,12 +171,12 @@ function night(n) {
 SC[8] = async () => {
   ST.darkCol = '#120a0c'; ST.dark = 1; room(); let l;
   for (let n = 0; n < NIGHTS.length; n++) {
-    l = night(n); Snd.only({ room: .15 + n * .13 }, .4); const q = [.6, .5, .35, .25, .18, .14, .1, .1][n];
+    l = night(n); Snd.only({ room: .2 + n * .17 }, .4); const q = [.6, .45, .35, .35][n];
     if (n < 2) say('Och nästa.', 2.4); else ST.cap = null;
-    black(0, q); wait(q).then(() => cheers(.5 + n * .06)).catch(() => {}); if (n > 2) Snd.play('laugh');
-    await wait([1, .7, .4, .25, .15, .1, .1, .1][n]);
-    const who = ST.ac.find(a => a.id === (n % 2 ? 'mark' : 'olga')) || ST.ac[0];
-    const p = await tap([0, 0, W, H], { any: 1, ring: [who.x + 62, 560], delay: [1.4, 1.1, .8, .6, .5, .5, .5, .8][n] }); if (inR(p, lunaBox(l), 0)) { l.onTap(l); await wait(.5); } Snd.play('clink'); await black(1, q * .8);
+    black(0, q); wait(q).then(() => cheers(.5 + n * .15)).catch(() => {}); if (n > 1) Snd.play('laugh');
+    await wait([1, .7, .5, .6][n]);
+    const who = ST.ac.find(a => a.id === (n ? 'mark' : 'olga')) || ST.ac[0];
+    const p = await tap([0, 0, W, H], { any: 1, ring: [who.x + 62, 560], delay: [1.4, 1.1, .9, 1.1][n] }); if (inR(p, lunaBox(l), 0)) { l.onTap(l); await wait(.5); } Snd.play('clink'); await black(1, q * .8);
   }
   Snd.only({}, 1.5); await wait(.8);
 };
