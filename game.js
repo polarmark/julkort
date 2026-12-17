@@ -204,11 +204,11 @@ SC[10] = async () => {
   });
   const y = 862, en = person('elin', -260, y, { s: NEAR, ...OUT.elin }), m = person('mark', -380, y, { s: NEAR, ...OUT.mark }), l = luna(1800, y + 8, { s: NEAR * .8, rider, flip: true }), e = person('emma', 1950, y, { s: NEAR, ...OUT.emma }), k = person('kalle', 2080, y, { s: NEAR, ...OUT.kalle }); l.onTap = toEmma(e);
   black(0, 1.6); walk(en, 480, 260); walk(m, 350, 260); walk(k, 1405, 260); walk(e, 1255, 260); await walk(l, 1085, 260); l.flip = false; l.track = () => ({ x: e.x, y: 620 }); l.wag = .8;
-  const left = () => B.filter(b => !b.on), light = b => { if (b.on) return; b.on = .01; tween(b, { on: 1 }, .5); Snd.play('chime', B.length - left().length - 1); };
-  G.drag = p => left().forEach(b => inR(p, [b.x - 22, b.y - 36, 44, 74], 8) && light(b)); G.other = G.drag;
-  while (left().length) { const b = left()[0]; const run = G.run; await new Promise((ok, no) => { const iv = () => { if (run !== G.run) return no(new Stop()); if (b.on) { G.pend = null; return ok(); } if (!G.pend) G.pend = { area: () => [b.x - 22, b.y - 36, 44, 74], at: G.t, delay: 1.1, ok: () => { G.pend = null; light(b); } }; wait(.05).then(iv).catch(no); }; iv(); }); }
-  G.drag = G.other = null; await wait(.5);
-  await tap([700, 20, 190, 200], { ring: [794, 120], delay: .7 }); Snd.play('star'); tween(Z, { on: 1 }, 1.2); tween(ST, { snow: 1 }, 6);
+  // one tap: the bottles light in a wave from the bottom up, the angel last
+  await tap([610, 30, 380, 820], { ring: [802, 560], delay: .7 });
+  const up = [...B].sort((p, q) => q.y - p.y || p.x - q.x);
+  await Promise.all(up.map(async (b, i) => { await wait(i * .16); b.on = .01; Snd.play('chime', i); await tween(b, { on: 1 }, .5); })); await wait(.35);
+  Snd.play('star'); tween(Z, { on: 1 }, 1.2); tween(ST, { snow: 1 }, 6);
   for (const a of [en, m, e, k]) { tween(a, { lookUp: 1.6, headRot: a.x < 800 ? .1 : -.1 }, .8); } await wait(3);
   // thank you
   let over = false; Snd.only({}, 3); Snd.carol(CAROL_FILE, () => { over = true; }); const T = { dim: 0, one: 0, two: 0 };
