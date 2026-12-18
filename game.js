@@ -155,13 +155,14 @@ function pint(c, x, y, g) {
 /* 8: and the next */
 const NIGHTS = [
   { e: [650, 0], k: 950, l: 600, p: [['mark', 900], ['olga', 1130]] },
-  { e: [470, 1], k: 800, l: 300, p: [['mark', 860], ['olga', 1060], ['frida', 1330]] },
-  { e: [930, 0], k: 660, l: 880, p: [['mark', 640], ['elin', 490], ['linus', 1120], ['frida', 1370]] },
-  { e: [840, 1], k: 700, l: 1000, p: [['mark', 660], ['elin', 520], ['olga', 1180], ['linus', 1330], ['frida', 1490], ['felix', 370]] }];
+  { e: [470, 1], k: 800, m: 1090, l: 300, p: [['mark', 860], ['olga', 1060], ['frida', 1330]] },
+  { e: [930, 0], k: 660, m: 1190, l: 880, p: [['mark', 640], ['elin', 490], ['linus', 1120], ['frida', 1370]] },
+  { e: [840, 1], k: 700, m: 1010, l: 1000, p: [['mark', 660], ['elin', 520], ['olga', 1180], ['linus', 1330], ['frida', 1490], ['felix', 370]] }];
 const LOOK = { mark: { body: 'markWhite', head: 'markSmile', arm: 'markWhite' }, elin: { body: 'elinBlue', head: 'elin', arm: 'elinBlue' }, frida: { arm: 'chin' } };
 function night(n) {
   const N = NIGHTS[n]; ST.ac = []; let e;
   person('kalle', N.k, BACK.y, { ...BACK, body: 'kalleApron', head: 'kalle', arm: n % 2 ? 'kalleApron' : null });
+  if (N.m) person('mans', N.m, BACK.y, { ...BACK, body: 'mans', head: 'mans', arm: 'mans' });
   const bx = [180, 480, 780, 1000, 1290, 1440]; (N.b || []).forEach((id, i) => person(id, bx[i] + 20, 800, { s: 1.36, arm: id, z: 3 }));
   e = N.e[1] ? person('emma', N.e[0], FY, { s: Fr, body: n % 2 ? 'emmaStripe' : 'emmaTee', head: 'emmaBun', arm: n % 2 ? 'emmaStripe' : 'emmaTee', z: FY + 1 }) : person('emma', N.e[0], BACK.y, { ...BACK, body: n % 2 ? 'emmaStripe' : 'emmaTee', head: 'emmaBun', arm: n % 2 ? 'emmaStripe' : 'emmaTee' });
   for (const [id, x] of N.p) guest(id, x, LOOK[id] || {});
@@ -221,6 +222,6 @@ SC[10] = async () => {
 let current = 0;
 async function go(n) { G.run++; const run = G.run; Snd.stopSong(); reset(); G.drag = null; current = n; document.body.dataset.scene = n; try { await SC[n](); if (run === G.run) go(n + 1 < SC.length ? n + 1 : 0); } catch (e) { if (!(e instanceof Stop)) { console.error(e); } } }
 const names = ['cast', 'square', 'full', 'bridge', 'march', 'may', 'july', 'friday', 'room', 'december', 'tree'];
-Promise.all(names.map(n => new Promise(ok => { const i = new Image(); i.onload = i.onerror = ok; i.src = `img/${n}.webp`; IMG[n] = i; }))).then(() => { document.body.classList.add('ready'); requestAnimationFrame(frame); go(+(location.hash.slice(1) || 0)); });
+Promise.all(names.map(n => new Promise(ok => { const i = new Image(); i.onload = i.onerror = ok; i.src = `img/${n}.webp?v=4`; IMG[n] = i; }))).then(() => { document.body.classList.add('ready'); requestAnimationFrame(frame); go(+(location.hash.slice(1) || 0)); });
 addEventListener('hashchange', () => go(+location.hash.slice(1) || 0));
 document.getElementById('mute').onclick = e => { Snd.mute(!Snd.muted); e.currentTarget.textContent = Snd.muted ? 'ljud av' : 'ljud på'; };
