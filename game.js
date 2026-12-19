@@ -78,7 +78,7 @@ SC[4] = async () => {
     bubble(i === 2 ? 'Fredag.' : 'snart.', 1310, 268, 1150, 330);
     if (i === 2) { await wait(.5); m.head = 'markSmile'; hop(m, 12); }
     await wait(1.7);
-    if (i < 2) await card('En dag går.', () => { now4 = front(i + 1); }, 1.5, ['#d9c9a8', '#cfe0cf'][i]);
+    if (i < 2) await card('En dag senare.', () => { now4 = front(i + 1); }, 1.5, ['#d9c9a8', '#cfe0cf'][i]);
   }
   await black(1, .8);
 };
