@@ -28,7 +28,7 @@ async function door(bg, area, word, opt) {
   ST.bg = bg; ST.dark = 1; Snd.only(opt.bed, 1.5);
   const [m, l] = pair(-160, -70, 806, .62); black(0, 1.2);
   walk(l, 655, 175); await walk(m, 560, 175);
-  if (opt.intro) { for (const [t, d] of [['Mark och Luna.', 1.3], ['Mark och Luna. Vilsna.', 1], ['Mark och Luna. Vilsna. Frusna.', 1], ['Mark och Luna. Vilsna. Frusna. Hungriga.', 0]]) { say(t); ST.cap.a = 1; await wait(d); } }
+  if (opt.intro) { for (const [t, d] of [['Mark och Luna.', 1.3], ['Mark och Luna. Vilsna.', 1], ['Mark och Luna. Vilsna. Frusna.', 1], ['Mark och Luna. Vilsna. Frusna. Törstiga.', 0]]) { say(t); ST.cap.a = 1; await wait(d); } }
   l.pose = 'sit';
   await tap(area, { delay: 1 });
   hush(); l.pose = 'stand'; walk(l, 812, 170, { y: 786 }); await walk(m, 712, 170, { y: 780 });
